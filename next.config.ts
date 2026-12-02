@@ -25,6 +25,7 @@ const nextConfig: NextConfig = {
     return [
       { source: '/carrying-city', destination: '/carrying-city/index.html' },
       { source: '/100-films', destination: '/100-films/index.html' },
+      { source: '/mayura', destination: '/mayura/index.html' },
     ];
   },
 };

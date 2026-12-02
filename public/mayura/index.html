@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#030907">
+  <meta name="description" content="Orbit a luminous peacock as it walks through a nocturnal forest pool. An interactive Three.js scene.">
+  <link rel="canonical" href="https://shankhadeep.dev/mayura">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://shankhadeep.dev/mayura">
+  <meta property="og:title" content="Mayura · Phosphor Peacock">
+  <meta property="og:description" content="A peacock made of light. Drag to orbit the grove and turn on sound to hear its train open.">
+  <meta property="og:image" content="https://shankhadeep.dev/mayura/share.jpg">
+  <meta property="og:image:alt" content="Mayura spreading emerald and gold feathers over a dark forest pool">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@Iamshankhadeep">
+  <link rel="icon" href="data:,">
+  <title>Mayura · Phosphor Peacock</title>
+  <script type="module" crossorigin src="/mayura/assets/index-DijbhHdL.js"></script>
+  <link rel="stylesheet" crossorigin href="/mayura/assets/index-C7z75Ll7.css">
+</head>
+<body>
+  <main id="grove">
+    <canvas id="scene" tabindex="0" aria-label="A luminous peacock displays its train in a forest pool" aria-describedby="keys"></canvas>
+    <div id="feedback"><p id="status" role="status">Entering the grove…</p><button id="retry" hidden>Try again</button></div>
+  </main>
+  <button class="sound-control" id="sound" type="button" disabled aria-pressed="false" title="Enable grove sounds">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8h3l4-4v12l-4-4H3z"/><path class="sound-waves" d="M13 7q3 3 0 6m2-9q6 6 0 12"/><path class="sound-muted" d="m13 8 4 4m0-4-4 4"/></svg>
+    <span>Enable sound</span>
+  </button>
+  <footer>
+    <div class="identity">
+      <h1>Mayura</h1>
+      <p class="hint">Drag to orbit <span aria-hidden="true">·</span> <span class="mouse-hint">Scroll to zoom</span><span class="touch-hint">Pinch to zoom</span></p>
+      <p id="keys" class="sr-only">Arrow keys orbit. Plus and minus zoom. Home resets the camera. Space pauses or plays.</p>
+    </div>
+    <nav aria-label="Scene controls">
+      <button id="pause" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path id="playIcon" d="M7 4v12M13 4v12"/></svg><span>Pause</span></button>
+      <label class="train" title="Train display"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 16-8-7 2-3 6 10L7 3h6l-3 13 6-10 2 3z"/></svg>
+        <select id="fan" disabled aria-label="Train display"><option value="auto">Auto train</option><option value="open">Train open</option><option value="folded">Train folded</option></select>
+      </label>
+      <button id="fps" disabled aria-label="Target frame rate, switch to 30 FPS">60 FPS</button>
+      <button id="replay" disabled aria-label="Replay from the beginning" title="Replay"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 8a7 7 0 1 1 .7 6M3 3.5V8h4.5"/></svg></button>
+    </nav>
+  </footer>
+</body>
+</html>
