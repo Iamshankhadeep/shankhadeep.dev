@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#09121e">
+<title>Dwarka — The Forgotten Kingdom</title>
+<link rel="canonical" href="https://shankhadeep.dev/dwarka">
+<meta property="og:url" content="https://shankhadeep.dev/dwarka">
+<meta property="og:title" content="Dwarka — The Forgotten Kingdom">
+<meta property="og:description" content="Explore a city built in code. Walk the ghats, fly over the harbour and switch from predawn to a full moon.">
+<meta property="og:image" content="https://shankhadeep.dev/dwarka/harbour.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="The temple spires and ships of a procedurally generated Dwarka.">
+<meta name="description" content="From Brahma Muhurta to Purnima, wander a living, procedural interpretation of the legendary city of Dwarka.">
+  <script type="module" crossorigin src="/dwarka/assets/index-fcXlvIkO.js"></script>
+  <link rel="modulepreload" crossorigin href="/dwarka/assets/index-DckyjeRN.js">
+  <link rel="stylesheet" crossorigin href="/dwarka/assets/index-Bk3V44N0.css">
+</head>
+<body>
+<canvas aria-label="Live 3D view of Dwarka. WASD to move. Drag to move the camera and scroll to zoom."></canvas>
+<div id="curtain"><i></i>Entering Dwarka</div>
+<div id="interface">
+<header>
+<div class="brand"><svg viewBox="-32 -26 64 52" width="56" height="48" fill="none" stroke="currentColor"><g id="wing"><path d="M0 16Q-20 10-20-10Q-10-8-6-2M0 16Q-23 21-30 1Q-23 1-18 4M-1 16Q-17 26-27 15L-22 13"/></g><use href="#wing" transform="scale(-1 1)"/><path d="M0 16Q-14 1 0-19Q14 1 0 16ZM0 10Q-6 1 0-8Q6 1 0 10ZM-1-23L0-25L1-23L0-21Z"/></svg><div>Dwarka<small>The Forgotten Kingdom</small></div></div>
+<nav><button id="music" aria-label="Sound" aria-pressed="false"></button><button id="more" aria-label="View settings" aria-haspopup="dialog"></button><button id="explore" class="outlined">Explore city</button></nav>
+</header>
+<footer>
+<div class="current"><div><button id="browse" aria-haspopup="dialog">Viewpoints</button><h1 aria-live="polite">Grand Harbour</h1><div class="keys">WASD move &nbsp; · &nbsp; Q / E height &nbsp; · &nbsp; R reset</div></div>
+<button id="watch" aria-label="Watch film"><i></i><span>Watch film</span></button></div>
+<div id="times" role="group" aria-label="Time of day"></div>
+</footer>
+</div>
+<button id="reveal" hidden>Show controls</button>
+<dialog id="panel"><button class="close" aria-label="Close panel">×</button><section></section></dialog>
+<dialog id="cinema"><button class="close" aria-label="Close film">×</button><video controls playsinline preload="none"></video></dialog>
+<div id="error" hidden>Live views need WebGL 2. You can still watch the film.</div>
+</body></html>
