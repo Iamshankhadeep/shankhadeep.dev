@@ -1,66 +1,34 @@
 "use client";
-import type React from "react";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { motion } from "motion/react";
 
-const navItems = [
-	{ name: "About", href: "/about" },
-	{ name: "Projects", href: "/projects" },
-	{ name: "Blog", href: "/blog" },
-	{ name: "Resume", href: "/resume" },
-];
+const links = (
+  <nav aria-label="Main">
+    <Link href="/about">About</Link>
+    <Link href="/projects">Work</Link>
+    <Link href="/blog">Writing</Link>
+    <Link href="/resume">Résumé</Link>
+    <Link href="/contact">Contact</Link>
+  </nav>
+);
 
-const Header: React.FC = () => {
-	return (
-		<header className="py-8">
-			<nav className="flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-center">
-				<motion.div
-					initial={{ opacity: 0, y: -20 }}
-					animate={{ opacity: 1, y: 0 }}
-					transition={{ duration: 0.5 }}
-				>
-					<Link
-						href="/"
-						className="text-lg font-semibold hover:text-muted-foreground transition-colors"
-					>
-						Shankhadeep Dey
-					</Link>
-				</motion.div>
-				<div className="flex flex-wrap gap-x-5 gap-y-2 items-center">
-					{navItems.map((item, index) => (
-						<motion.div
-							key={item.name}
-							initial={{ opacity: 0, y: -20 }}
-							animate={{ opacity: 1, y: 0 }}
-							transition={{ duration: 0.5, delay: 0.1 * (index + 1) }}
-						>
-							<Link
-								href={item.href}
-								className="text-base text-muted-foreground hover:text-foreground transition-colors"
-							>
-								{item.name}
-							</Link>
-						</motion.div>
-					))}
-					<motion.div
-						key="Contact"
-						initial={{ opacity: 0, y: -20 }}
-						animate={{ opacity: 1, y: 0 }}
-						transition={{ duration: 0.5, delay: 0.1 * (navItems.length + 1) }}
-					>
-						<Link
-							href="https://cal.com/iamshankhadeep/30min"
-							target="_blank"
-							rel="noopener noreferrer"
-							className="text-base text-muted-foreground hover:text-foreground transition-colors"
-						>
-							Contact
-						</Link>
-					</motion.div>
-				</div>
-			</nav>
-		</header>
-	);
-};
-
-export default Header;
+export default function Header() {
+  return (
+    <header className="mast">
+      <Link className="signature" href="/">
+        Shankhadeep Dey
+      </Link>
+      {links}
+      <details
+        key={usePathname()}
+        onClick={(event) => {
+          if (event.target instanceof Element && event.target.closest("a"))
+            event.currentTarget.open = false;
+        }}
+      >
+        <summary>Menu</summary>
+        {links}
+      </details>
+    </header>
+  );
+}

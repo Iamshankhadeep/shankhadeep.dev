@@ -1,40 +1,40 @@
 // src/app/sitemap.ts
-import type { MetadataRoute } from 'next';
-import { blogPosts } from '@/data/blogPosts';
+import type { MetadataRoute } from "next";
+import { blogPosts } from "@/data/blogPosts";
 
-const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://shankhadeep.dev';
+const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://shankhadeep.dev";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date('2026-05-15');
+  const lastModified = new Date("2026-05-15");
   const staticPages: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
       lastModified,
-      changeFrequency: 'monthly',
+      changeFrequency: "monthly",
       priority: 1,
     },
     {
       url: `${baseUrl}/about`,
       lastModified,
-      changeFrequency: 'yearly',
+      changeFrequency: "yearly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/projects`,
       lastModified,
-      changeFrequency: 'monthly',
+      changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/resume`,
       lastModified,
-      changeFrequency: 'yearly',
+      changeFrequency: "yearly",
       priority: 0.6,
     },
     {
       url: `${baseUrl}/blog`,
       lastModified,
-      changeFrequency: 'monthly',
+      changeFrequency: "monthly",
       priority: 0.7,
     },
   ];
@@ -42,12 +42,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const blogRoutes: MetadataRoute.Sitemap = blogPosts.map((post) => ({
     url: `${baseUrl}${post.href}`,
     lastModified: new Date(post.date),
-    changeFrequency: 'monthly',
+    changeFrequency: "monthly",
     priority: 0.7,
   }));
 
   return [
     ...staticPages,
     ...blogRoutes,
+    ...["contact", "100-films", "mayura", "dwarka", "carrying-city"].map(
+      (path) => ({ url: baseUrl + "/" + path }),
+    ),
   ];
 }

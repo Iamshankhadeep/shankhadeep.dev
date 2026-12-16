@@ -16,16 +16,30 @@ export interface WorkExperience {
 // Array to hold all work experience entries
 export const experiences: WorkExperience[] = [
   {
+    id: 7,
+    company: 'Sync Labs',
+    title: 'Software Engineer',
+    startDate: 'Oct 2025',
+    endDate: 'Sep 2026',
+    responsibilities: [
+      'Built a video analysis API for the lip-sync agent. It used Gemini Flash to count speakers and detect obscured mouths from sampled frames, then stored the results in PostgreSQL.',
+      'Used the analysis to skip unnecessary speaker selection and recommend a lip-sync model when faces were partially obscured.',
+      'Made video generation retries safer by checking the generation ID and session state before each update. Late failure events could no longer overwrite a successful retry.',
+      'Added progress tracking and cancellation for video imports, with checks to keep late webhooks from reopening cancelled jobs.',
+      'Built a Stripe subscription API so users could upgrade without leaving the editor.',
+    ],
+    technologies: ['TypeScript', 'Node.js', 'NestJS', 'PostgreSQL', 'Prisma', 'Gemini Flash', 'Stripe', 'React'],
+  },
+  {
     id: 1,
     company: 'Camcorder.Ai',
     title: 'Full Stack Developer',
     startDate: 'Aug 2023',
     endDate: 'Jun 2025',
     responsibilities: [
-      'Integrated Remotion player and Remotion lambda as their video pipeline.',
-      'Added transcript editor and support for deleting and editing words in the transcript.',
-      'Added support for multiple videos and transcript on a single remotion composition.',
-      'Integrated S3 for storage related to image, video, audio and attachment upload, cloudfront as a content delivery network, deepgram for transcription generation, modal to process video on the fly, lambda for serverless compution.',
+      'Built video previews with Remotion Player and rendered exports with Remotion Lambda.',
+      'Integrated Deepgram transcription and built a word-level transcript editor for compositions with multiple videos.',
+      'Processed video on demand with Modal and used Amazon S3 and CloudFront for media storage and delivery.',
     ],
     technologies: ['Remotion', 'TypeScript', 'JavaScript', 'React', 'S3', 'CloudFront', 'Deepgram', 'Modal', 'Lambda'],
   },
@@ -36,10 +50,9 @@ export const experiences: WorkExperience[] = [
     startDate: 'May 2021',
     endDate: 'Jul 2023',
     responsibilities: [
-      'Integrated Stripe for end to end payment infrastructure, with webhook to support realtime update.',
-      'Design and Implemented a Real Time messaging center for 50k users, using hasura and graphql subscription.',
-      'Cut down our render time of service listing page from over 3sec to under 1sec.',
-      'Integrated aws ebs for micro services, s3 for storage related to image and attachment upload, cognito for authentication, cloudwatch to collect monitoring and operational data, lambda for serverless compution.',
+      'Added H.265, VP8 and VP9 encoding options and configurable constant rate factor (CRF) settings to the FFmpeg renderer.',
+      'Contributed to Remotion Player, which plays React compositions as video in the browser.',
+      'Added support for Apple M1 and custom puppeteer-core setups.',
     ],
     technologies: ['TypeScript', 'JavaScript', 'React', 'Node.js', 'Hasura', 'GraphQL', 'Stripe', 'AWS EBS', 'S3', 'Cognito', 'CloudWatch', 'Lambda'],
   },

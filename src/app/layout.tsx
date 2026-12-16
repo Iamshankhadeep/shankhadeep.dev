@@ -1,58 +1,59 @@
 import type React from "react";
 import "./globals.css";
 import type { Metadata } from "next";
-import { IBM_Plex_Mono } from "next/font/google";
+import { Newsreader, Inter } from "next/font/google";
 import Analytics from "../components/Analytics";
-import FloatingContactButton from "../components/FloatingContactButton";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 
-const ibmPlexMono = IBM_Plex_Mono({
-	variable: "--font-ibm-plex-mono",
-	subsets: ["latin"],
-	weight: ["400", "500", "600", "700"],
+const serif = Newsreader({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--serif",
 });
+const sans = Inter({ subsets: ["latin"], variable: "--sans" });
 
 export const metadata: Metadata = {
-	metadataBase: new URL("https://shankhadeep.dev"),
-	title: "Shankhadeep Dey - Full Stack Developer Portfolio",
-	description:
-		"Portfolio of Shankhadeep Dey, showcasing projects, skills, and experience in full-stack web and mobile development.",
-	openGraph: {
-		title: "Shankhadeep Dey - Full Stack Developer Portfolio",
-		description:
-			"Explore the projects and skills of Shankhadeep Dey, a full-stack developer.",
-		url: "https://shankhadeep.dev",
-		siteName: "Shankhadeep Dey Portfolio",
-		locale: "en_US",
-		type: "website",
-	},
-	twitter: {
-		card: "summary_large_image",
-		title: "Shankhadeep Dey - Full Stack Developer Portfolio",
-		description:
-			"Explore the projects and skills of Shankhadeep Dey, a full-stack developer.",
-		creator: "@Iamshankhadeep",
-	},
-	icons: {
-		icon: "/logo.svg",
-	},
+  metadataBase: new URL("https://shankhadeep.dev"),
+  title: "Shankhadeep Dey - Software Engineer",
+  description:
+    "Portfolio of Shankhadeep Dey, showcasing projects, skills, and experience in video processing, backend systems and developer tools.",
+  openGraph: {
+    title: "Shankhadeep Dey - Software Engineer",
+    description:
+      "Explore the projects and skills of Shankhadeep Dey, a software engineer building video editing tools.",
+    url: "https://shankhadeep.dev",
+    siteName: "Shankhadeep Dey Portfolio",
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Shankhadeep Dey - Software Engineer",
+    description:
+      "Explore the projects and skills of Shankhadeep Dey, a software engineer building video editing tools.",
+    creator: "@Iamshankhadeep",
+  },
+  icons: {
+    icon: "/logo.svg",
+  },
 };
 
 interface LayoutProps {
-	children: React.ReactNode;
+  children: React.ReactNode;
 }
 
 const Layout: React.FC<LayoutProps> = ({ children }) => {
-	return (
-		<html lang="en">
-			<body className={`${ibmPlexMono.variable} font-mono antialiased`}>
-				<div className="flex flex-col min-h-screen">
-					<main className="flex-grow">{children}</main>
-				</div>
-				<FloatingContactButton />
-				<Analytics />
-			</body>
-		</html>
-	);
+  return (
+    <html lang="en">
+      <body className={`${serif.variable} ${sans.variable} antialiased`}>
+        <Header />
+        <main>{children}</main>
+        <Footer />
+        <Analytics />
+      </body>
+    </html>
+  );
 };
 
 export default Layout;
