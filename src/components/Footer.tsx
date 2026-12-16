@@ -1,15 +1,18 @@
-import React from 'react';
-
-const Footer: React.FC = () => {
-	return (
-		<footer className="mt-16 pt-8 border-t border-border">
-			<div className="text-center text-sm text-muted-foreground">
-				<p>
-					&copy; {new Date().getFullYear()} Shankhadeep Dey. All rights reserved.
-				</p>
-			</div>
-		</footer>
-	);
-};
-
-export default Footer;
+import Link from "next/link";
+import { personalInfo } from "@/data/personalInfo";
+export default function Footer() {
+  return (
+    <footer>
+      <Link href="/contact" className="signature">
+        Say hello ↗
+      </Link>
+      <div className="links">
+        {personalInfo.socialLinks.slice(0, 2).map((link) => (
+          <a key={link.name} href={link.url}>
+            {link.name}
+          </a>
+        ))}
+      </div>
+    </footer>
+  );
+}

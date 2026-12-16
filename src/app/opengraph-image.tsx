@@ -1,12 +1,12 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Shankhadeep Dey - Full Stack Developer";
+export const alt = "Shankhadeep Dey - Software Engineer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 const NAME = "Shankhadeep Dey";
-const ROLE = "Full Stack Developer";
-const TAGLINE = "I design, build, and ship software that makes a difference.";
+const ROLE = "Software Engineer";
+const TAGLINE = "I build tools for editing and rendering video.";
 const DOMAIN = "shankhadeep.dev";
 
 // Satori can't use woff2, so request the font without a browser UA to get a TTF.

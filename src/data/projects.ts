@@ -29,6 +29,15 @@ export interface Project {
  */
 export const projects: Project[] = [
   {
+    id: 'animora',
+    title: 'Animora',
+    description: 'A Mac app that turns a brief into a short film. Claude Code or Codex plans the shots, writes the script and edits the footage on your Mac.',
+    technologies: ['macOS', 'Claude Code', 'Codex'],
+    liveUrl: 'https://animora.so/',
+    features: ['Shot planning', 'Scriptwriting', 'Local video editing'],
+    category: 'Desktop Application',
+  },
+  {
     id: 'ccseva',
     title: 'CCSeva - Claude Code Usage Tracker',
     description: 'A beautiful macOS menu bar app for tracking Claude Code usage in real-time. Features 30-second updates, smart plan detection, 7-day analytics, and elegant glass morphism design.',
