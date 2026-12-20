@@ -49,7 +49,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...staticPages,
     ...blogRoutes,
-    ...["contact", "100-films", "mayura", "dwarka", "carrying-city"].map(
+    ...["contact", "100-films", "mayura", "dwarka", "carrying-city", "stillwave"].map(
       (path) => ({ url: baseUrl + "/" + path }),
     ),
   ];

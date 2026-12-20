@@ -4,6 +4,12 @@ import { projects } from "@/data/projects";
 export const metadata = { title: "Selected work · Shankhadeep Dey" };
 const scenes = [
   [
+    "stillwave",
+    "Stillwave",
+    "Listen to a photograph. Its colors, contours and textures become a piece of music you can remix in your browser.",
+    "/stillwave/share.jpg",
+  ],
+  [
     "carrying-city",
     "The Carrying City",
     "Unfold a suitcase into a mechanical city. Scrub through the gears or switch to street level.",
